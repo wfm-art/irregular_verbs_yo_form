@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Irregular YO Forms in Subjunctive</title>
+    <title>The "YO" Transformer (Indicative & Subjunctive)</title>
     <style>
         :root {
             /* PALETA "TRANSFORMER" */
-            --primary-color: #7B1FA2; /* Púrpura: Transformación, Irregularidad */
+            --ind-color: #0288D1; /* Azul: Para la base del Indicativo */
+            --ind-dark: #01579B;
+            --primary-color: #7B1FA2; /* Púrpura: Transformación al Subjuntivo */
             --secondary-color: #FFA000; /* Ámbar: Destacar la 'O' y los cambios */
             --accent-color: #00897B; /* Verde azulado: Para los irregulares puros */
             
@@ -26,6 +28,8 @@
             --bg-color: #121212;
             --text-color: #e0e0e0;
             --card-bg: #1e1e1e;
+            --ind-color: #29B6F6;
+            --ind-dark: #0288D1;
             --primary-color: #BA68C8;
             --secondary-color: #FFCA28;
             --accent-color: #4DB6AC;
@@ -70,12 +74,14 @@
         }
         .tab-btn {
             flex: 1; padding: 18px 10px; border: none; background: transparent; cursor: pointer;
-            font-weight: 800; color: var(--text-color); min-width: 130px;
+            font-weight: 800; color: var(--text-color); min-width: 140px;
             border-radius: 25px; transition: all 0.3s; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;
             text-align: center;
         }
         .tab-btn:hover { background: rgba(0,0,0,0.05); transform: translateY(-2px); }
         .tab-btn.active { background: linear-gradient(135deg, var(--primary-color), var(--dark-color)); color: white; box-shadow: 0 8px 20px rgba(123, 31, 162, 0.3); }
+        /* Special active color for the indicative tab */
+        #tab-btn-0.active { background: linear-gradient(135deg, var(--ind-color), var(--ind-dark)); box-shadow: 0 8px 20px rgba(2, 136, 209, 0.3); }
 
         /* CONTENT */
         .tab-content { display: none; animation: fadeUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
@@ -87,26 +93,59 @@
             box-shadow: var(--shadow); margin-bottom: 35px; border: 1px solid rgba(0,0,0,0.03);
         }
         .card h2 { margin-top: 0; color: var(--primary-color); border-bottom: 4px solid rgba(0,0,0,0.05); padding-bottom: 20px; font-size: 2.2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .card.ind-mode h2 { color: var(--ind-color); border-bottom-color: rgba(2,136,209,0.1); }
 
         /* BUTTONS & BOXES */
         .btn { padding: 16px 32px; border-radius: 18px; border: none; cursor: pointer; font-weight: 800; color: white; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.1rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; }
         .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
         .btn:active { transform: scale(0.97); }
         .btn-primary { background: var(--primary-color); }
+        .btn-ind { background: var(--ind-color); }
         .btn-secondary { background: var(--secondary-color); color: var(--dark-color); }
-        .btn-accent { background: var(--accent-color); }
         .btn-full { width: 100%; margin-top: 25px; }
 
-        .instruction-box { background: rgba(123, 31, 162, 0.08); color: var(--text-color); padding: 30px; border-radius: 20px; margin-bottom: 35px; border-left: 8px solid var(--primary-color); font-weight: 600; font-size: 1.2rem; line-height: 1.7; }
+        .instruction-box { background: rgba(123, 31, 162, 0.08); color: var(--text-color); padding: 25px 30px; border-radius: 20px; margin-bottom: 30px; border-left: 8px solid var(--primary-color); font-weight: 600; font-size: 1.2rem; line-height: 1.6; }
+        .instruction-box.ind-mode { background: rgba(2, 136, 209, 0.08); border-left-color: var(--ind-color); }
         
-        /* 3 STEPS (TAB 1) */
+        /* --- TAB 0: INDICATIVE FOUNDATION (ENHANCED) --- */
+        .ind-category { margin-top: 40px; background: var(--bg-color); padding: 30px; border-radius: 20px; border: 1px solid rgba(2,136,209,0.2); }
+        .ind-category h3 { color: var(--ind-color); font-size: 1.8rem; margin-top: 0; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .ind-explanation { font-size: 1.1rem; color: #555; margin-bottom: 25px; line-height: 1.5; }
+        
+        .flip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        
+        /* Flip Card CSS */
+        .flip-card { background: transparent; height: 160px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        
+        .flip-card-front, .flip-card-back { 
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; 
+            border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.06); border: 2px solid transparent;
+        }
+        
+        .flip-card-front { background: var(--card-bg); border-color: #e0e0e0; }
+        .flip-card-front:hover { border-color: var(--ind-color); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(2,136,209,0.15); }
+        .fc-inf { font-size: 1.3rem; font-weight: 900; color: var(--text-color); margin-bottom: 10px; text-transform: uppercase; }
+        .fc-en { font-size: 1rem; color: #888; font-style: italic; }
+        .fc-hint { font-size: 0.8rem; color: var(--ind-color); margin-top: 15px; font-weight: bold; opacity: 0.7; }
+
+        .flip-card-back { background: linear-gradient(135deg, var(--ind-color), var(--ind-dark)); color: white; transform: rotateY(180deg); border-color: var(--ind-dark); }
+        .fc-yo { font-size: 2rem; font-weight: 900; margin-bottom: 15px; letter-spacing: 1px; }
+        .highlight-change { color: #FFD54F; text-shadow: 0 2px 4px rgba(0,0,0,0.3); } /* Yellow highlight for the irregular part */
+        
+        .audio-btn-fc { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: 0.3s; color: white; backdrop-filter: blur(5px); }
+        .audio-btn-fc:hover { background: white; color: var(--ind-color); transform: scale(1.1); }
+
+        /* --- TAB 1: 3 STEPS --- */
         .steps-container { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
         .step-row { display: flex; align-items: center; background: var(--bg-color); padding: 25px; border-radius: 20px; gap: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
         .step-num { font-size: 3rem; font-weight: 900; color: var(--secondary-color); text-shadow: 2px 2px 0 rgba(0,0,0,0.1); min-width: 60px; text-align: center; }
         .step-text { font-size: 1.3rem; font-weight: 700; flex: 1; }
         .step-ex { background: white; padding: 15px 25px; border-radius: 15px; font-family: monospace; font-size: 1.5rem; font-weight: bold; border: 2px dashed var(--primary-color); color: var(--primary-color); }
 
-        /* TRANSFORMER ENGINE (TAB 2) */
+        /* --- TAB 2: TRANSFORMER ENGINE --- */
         .engine-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; margin-top: 20px; }
         .verb-list { display: flex; flex-direction: column; gap: 10px; }
         .verb-btn { padding: 15px; border-radius: 15px; border: 2px solid #eee; background: var(--card-bg); font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: 0.3s; text-align: left; color: var(--text-color); }
@@ -121,13 +160,12 @@
         .m-box { background: white; padding: 15px 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .m-arrow { color: var(--secondary-color); font-size: 2rem; }
         .drop-o { color: var(--red); text-decoration: line-through; }
-        .add-end { color: var(--green); }
 
         .conjugation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
         .conj-item { background: white; padding: 15px; border-radius: 12px; font-size: 1.2rem; font-weight: bold; display: flex; justify-content: space-between; border-left: 5px solid var(--primary-color); }
         .conj-pronoun { color: #888; font-weight: normal; font-size: 1rem; }
 
-        /* ZC CLUB & REBELS (TAB 3) */
+        /* --- TAB 3: ZC CLUB & REBELS --- */
         .category-header { display: flex; align-items: center; gap: 15px; margin-top: 40px; margin-bottom: 20px; }
         .category-header h3 { font-size: 1.8rem; margin: 0; color: var(--text-color); }
         .badge-zc { background: var(--secondary-color); color: var(--dark-color); padding: 5px 15px; border-radius: 20px; font-weight: 900; font-size: 1.2rem; }
@@ -141,10 +179,10 @@
         .v-card.rebel:hover { border-color: var(--accent-color); }
         .v-formula { font-family: monospace; font-size: 1.2rem; font-weight: bold; color: #555; margin-bottom: 15px; background: white; padding: 8px; border-radius: 10px; }
         
-        .audio-btn { background: #e0e0e0; border: none; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: 0.3s; margin: 15px auto 0; }
-        .audio-btn:hover { transform: scale(1.1); background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .audio-btn-small { background: #f0f0f0; border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: 0.3s; margin: 0 auto; }
+        .audio-btn-small:hover { transform: scale(1.1); background: var(--primary-color); color: white; }
 
-        /* PRACTICE (TAB 4) */
+        /* --- TAB 4: PRACTICE --- */
         .quiz-container { margin-top: 25px; background: white; padding: 35px; border-radius: 25px; box-shadow: var(--shadow); border: 2px solid var(--bg-color); }
         .option-btn { width: 100%; padding: 20px; margin-bottom: 15px; text-align: left; background: var(--bg-color); border: 3px solid transparent; border-radius: 18px; cursor: pointer; font-weight: 700; color: var(--text-color); transition: 0.2s; font-size: 1.2rem; }
         .option-btn:hover { transform: translateX(8px); background: white; border-color: var(--primary-color); }
@@ -159,6 +197,7 @@
             .conjugation-grid { grid-template-columns: 1fr; }
             .m-stage { font-size: 1.4rem; flex-direction: column; }
             .m-arrow { transform: rotate(90deg); }
+            .ind-category { padding: 20px; }
         }
     </style>
 </head>
@@ -170,23 +209,62 @@
         <button class="header-btn" onclick="toggleTheme()">🌓 <span data-t="modeBtn">Mode</span></button>
     </div>
     <h1 data-t="title">The "YO" Transformer</h1>
-    <div class="subtitle" data-t="subtitle">Irregular YO Forms in the Present Subjunctive</div>
+    <div class="subtitle" data-t="subtitle">Present Indicative & Subjunctive</div>
 </header>
 
 <div class="container">
     
     <nav class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tab1')" data-t="tab1">The Rule</button>
-        <button class="tab-btn" onclick="switchTab('tab2')" data-t="tab2">The Machine</button>
-        <button class="tab-btn" onclick="switchTab('tab3')" data-t="tab3">Special Clubs</button>
-        <button class="tab-btn" onclick="switchTab('tab4')" data-t="tab4">Practice</button>
+        <button class="tab-btn active" id="tab-btn-0" onclick="switchTab('tab0')" data-t="tab0">1. Indicative Lab</button>
+        <button class="tab-btn" id="tab-btn-1" onclick="switchTab('tab1')" data-t="tab1">2. Subjunctive Rule</button>
+        <button class="tab-btn" id="tab-btn-2" onclick="switchTab('tab2')" data-t="tab2">3. The Machine</button>
+        <button class="tab-btn" id="tab-btn-3" onclick="switchTab('tab3')" data-t="tab3">4. Special Clubs</button>
+        <button class="tab-btn" id="tab-btn-4" onclick="switchTab('tab4')" data-t="tab4">5. Practice</button>
     </nav>
 
-    <section id="tab1" class="tab-content active">
+    <section id="tab0" class="tab-content active">
+        <div class="card ind-mode">
+            <h2 data-t="indTitle">The Indicative Lab: Discovering the "Yo" 🔬</h2>
+            <div class="instruction-box ind-mode" data-t="indDesc">
+                Before mastering the Subjunctive, we MUST conquer the <b>Present Indicative</b>. In Spanish, the "Yo" form loves the letter "o", but sometimes the stem has to transform to make pronunciation easier. <br><br><b>Instructions:</b> Click the cards below to discover the irregular "Yo" forms. Notice the highlighted patterns!
+            </div>
+
+            <div class="ind-category">
+                <h3 data-t="goClubTitle">The "-GO" Club 🟢</h3>
+                <div class="ind-explanation" data-t="goClubDesc">
+                    These verbs sneak a "g" right before the "o" in the "Yo" form. Sometimes they also have a stem change (like e➡️ie or e➡️i). Click to reveal the "g"!
+                </div>
+                <div class="flip-grid" id="go-club-grid">
+                    </div>
+            </div>
+
+            <div class="ind-category">
+                <h3 data-t="zcoClubTitle">The "-ZCO" Club 🟠</h3>
+                <div class="ind-explanation" data-t="zcoClubDesc">
+                    Verbs ending in a vowel + <b>-cer</b> or <b>-cir</b> change their 'c' to a 'zc' to keep a strong, crisp sound before the 'o'.
+                </div>
+                <div class="flip-grid" id="zco-club-grid">
+                    </div>
+            </div>
+
+            <div class="ind-category">
+                <h3 data-t="rebelClubTitle">The Rebels (Pure Irregulars) ⚡</h3>
+                <div class="ind-explanation" data-t="rebelClubDesc">
+                    These verbs completely break the mold. They have unique "Yo" forms that you just have to memorize!
+                </div>
+                <div class="flip-grid" id="rebel-club-grid">
+                    </div>
+            </div>
+            
+            <button class="btn btn-ind btn-full" onclick="switchTab('tab1')" style="margin-top: 40px;" data-t="btnNextRule">Next: The Subjunctive Rule ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab1" class="tab-content">
         <div class="card">
-            <h2 data-t="conceptTitle">How do you conjugate them? 🛠️</h2>
+            <h2 data-t="conceptTitle">The 3-Step Subjunctive Rule 🛠️</h2>
             <div class="instruction-box" data-t="conceptDesc">
-                Many verbs have an irregular "yo" form in the present indicative. The great news? The present subjunctive uses this exact same irregular stem for ALL its forms! Just follow the 3-step rule.
+                Now that you know the irregular "Yo" in the indicative, the great news is: the Present Subjunctive uses this exact same irregular stem for ALL its forms! Just follow the 3-step rule.
             </div>
 
             <div class="steps-container">
@@ -234,7 +312,7 @@
                     <div class="conjugation-grid" id="m-conj-grid">
                         </div>
                     
-                    <button class="audio-btn" style="margin-top:25px;" onclick="speakCurrentConjugation()">🔊</button>
+                    <button class="audio-btn-small" style="margin-top:25px; background:var(--primary-color); color:white;" onclick="speakCurrentConjugation()">🔊</button>
                 </div>
             </div>
         </div>
@@ -242,8 +320,8 @@
 
     <section id="tab3" class="tab-content">
         <div class="card">
-            <h2 data-t="specialTitle">Special Clubs & Rebels 🎸</h2>
-            <p style="font-size:1.1rem; color:#555;" data-t="specialSub">Not all verbs follow the simple "drop the o" rule. Let's look at the special cases.</p>
+            <h2 data-t="specialTitle">Special Subjunctive Clubs & Rebels 🎸</h2>
+            <p style="font-size:1.1rem; color:#555;" data-t="specialSub">Not all verbs follow the simple "drop the o" rule. Let's look at the special cases in the Subjunctive.</p>
             
             <div class="category-header">
                 <span class="badge-zc">c ➡️ zc</span>
@@ -293,10 +371,20 @@
     // DATA & I18N
     const i18n = {
         en: {
-            title: "The 'YO' Transformer", subtitle: "Irregular YO Forms in the Present Subjunctive", modeBtn: "Mode",
-            tab1: "The Rule", tab2: "The Machine", tab3: "Special Clubs", tab4: "Practice",
-            conceptTitle: "How do you conjugate them? 🛠️",
-            conceptDesc: "Many verbs have an irregular \"yo\" form in the present indicative. The great news? The present subjunctive uses this exact same irregular stem for ALL its forms! Just follow the 3-step rule.",
+            title: "The 'YO' Transformer", subtitle: "Present Indicative & Subjunctive", modeBtn: "Mode",
+            tab0: "1. Indicative Lab", tab1: "2. Subjunctive Rule", tab2: "3. The Machine", tab3: "4. Special Clubs", tab4: "5. Practice",
+            indTitle: "The Indicative Lab: Discovering the 'Yo' 🔬",
+            indDesc: "Before mastering the Subjunctive, we MUST conquer the <b>Present Indicative</b>. In Spanish, the 'Yo' form loves the letter 'o', but sometimes the stem has to transform to make pronunciation easier. <br><br><b>Instructions:</b> Click the cards below to discover the irregular 'Yo' forms. Notice the highlighted patterns!",
+            goClubTitle: "The \"-GO\" Club 🟢", 
+            goClubDesc: "These verbs sneak a 'g' right before the 'o' in the 'Yo' form. Sometimes they also have a stem change. Click to reveal the 'g'!",
+            zcoClubTitle: "The \"-ZCO\" Club 🟠", 
+            zcoClubDesc: "Verbs ending in a vowel + <b>-cer</b> or <b>-cir</b> change their 'c' to a 'zc' to keep a strong, crisp sound before the 'o'.",
+            rebelClubTitle: "The Rebels (Pure Irregulars) ⚡",
+            rebelClubDesc: "These verbs completely break the mold. They have unique 'Yo' forms that you just have to memorize!",
+            fcHint: "Click to flip",
+            btnNextRule: "Next: The Subjunctive Rule ➡️",
+            conceptTitle: "The 3-Step Subjunctive Rule 🛠️",
+            conceptDesc: "Now that you know the irregular \"Yo\" in the indicative, the great news is: the Present Subjunctive uses this exact same irregular stem for ALL its forms! Just follow the 3-step rule.",
             step1: "Take the stem of the irregular \"yo\" form of the present indicative.",
             step2: "Drop the ending (-o).",
             step3: "Add the present subjunctive endings to the stem.",
@@ -304,8 +392,8 @@
             machineTitle: "The \"YO\" Transformer Machine ⚙️",
             machineSub: "Select a verb to see the transformation in real-time.",
             subjForms: "Present Subjunctive Forms",
-            specialTitle: "Special Clubs & Rebels 🎸",
-            specialSub: "Not all verbs follow the simple \"drop the o\" rule. Let's look at the special cases.",
+            specialTitle: "Special Subjunctive Clubs & Rebels 🎸",
+            specialSub: "Not all verbs follow the simple \"drop the o\" rule. Let's look at the special cases in the Subjunctive.",
             zcTitle: "The \"-ZCA\" Club",
             zcDesc: "Verbs ending in <b>-cer</b> and <b>-cir</b> preceded by a vowel change from <b>c</b> to <b>zc</b> in all present subjunctive forms.",
             rebTitle: "Other Irregular Verbs (The Rebels)",
@@ -315,10 +403,20 @@
             qLabel: "Question", btnNext: "Next Question ➡️"
         },
         es: {
-            title: "El Transformador del 'YO'", subtitle: "Formas irregulares de YO en el Presente de Subjuntivo", modeBtn: "Modo",
-            tab1: "La Regla", tab2: "La Máquina", tab3: "Clubes Especiales", tab4: "Práctica",
-            conceptTitle: "¿Cómo se conjugan? 🛠️",
-            conceptDesc: "Muchos verbos tienen una forma irregular de \"yo\" en el presente de indicativo. ¿La buena noticia? ¡El presente de subjuntivo usa esta misma raíz irregular para TODAS sus formas! Solo sigue la regla de 3 pasos.",
+            title: "El Transformador del 'YO'", subtitle: "Presente Indicativo y Subjuntivo", modeBtn: "Modo",
+            tab0: "1. Lab de Indicativo", tab1: "2. Regla Subjuntivo", tab2: "3. La Máquina", tab3: "4. Clubes Especiales", tab4: "5. Práctica",
+            indTitle: "El Laboratorio: Descubriendo el 'Yo' 🔬",
+            indDesc: "Antes de dominar el Subjuntivo, DEBEMOS conquistar el <b>Presente de Indicativo</b>. En español, a la forma 'Yo' le encanta la letra 'o', pero a veces la raíz debe transformarse para facilitar la pronunciación. <br><br><b>Instrucciones:</b> Haz clic en las tarjetas para descubrir las formas irregulares. ¡Nota los patrones resaltados!",
+            goClubTitle: "El Club del \"-GO\" 🟢", 
+            goClubDesc: "Estos verbos añaden una 'g' justo antes de la 'o' en la forma 'Yo'. A veces también tienen cambio de raíz. ¡Haz clic para revelar la 'g'!",
+            zcoClubTitle: "El Club del \"-ZCO\" 🟠", 
+            zcoClubDesc: "Los verbos que terminan en vocal + <b>-cer</b> o <b>-cir</b> cambian su 'c' por una 'zc' para mantener un sonido fuerte antes de la 'o'.",
+            rebelClubTitle: "Los Rebeldes (Irregulares Puros) ⚡",
+            rebelClubDesc: "Estos verbos rompen el molde por completo. ¡Tienen formas únicas de 'Yo' que simplemente debes memorizar!",
+            fcHint: "Clic para voltear",
+            btnNextRule: "Siguiente: La Regla del Subjuntivo ➡️",
+            conceptTitle: "La Regla Subjuntiva de 3 Pasos 🛠️",
+            conceptDesc: "Ahora que conoces el \"Yo\" irregular del indicativo, la buena noticia es: ¡el Presente de Subjuntivo usa esta misma raíz irregular para TODAS sus formas! Solo sigue la regla de 3 pasos.",
             step1: "Toma la raíz de la forma irregular \"yo\" del presente de indicativo.",
             step2: "Quita la terminación (-o).",
             step3: "Añade las terminaciones del presente de subjuntivo a la raíz.",
@@ -326,8 +424,8 @@
             machineTitle: "La Máquina Transformadora ⚙️",
             machineSub: "Selecciona un verbo para ver la transformación en tiempo real.",
             subjForms: "Formas del Presente de Subjuntivo",
-            specialTitle: "Clubes Especiales y Rebeldes 🎸",
-            specialSub: "No todos los verbos siguen la simple regla de \"quitar la o\". Veamos los casos especiales.",
+            specialTitle: "Clubes Especiales del Subjuntivo 🎸",
+            specialSub: "No todos los verbos siguen la simple regla de \"quitar la o\". Veamos los casos especiales en el Subjuntivo.",
             zcTitle: "El Club \"-ZCA\"",
             zcDesc: "Los verbos terminados en <b>-cer</b> y <b>-cir</b> precedidos por una vocal cambian de <b>c</b> a <b>zc</b> en todas las formas del presente de subjuntivo.",
             rebTitle: "Otros Verbos Irregulares (Los Rebeldes)",
@@ -338,7 +436,35 @@
         }
     };
 
-    // VERB DATA
+    // --- TAB 0: ENHANCED INDICATIVE DATA WITH HIGHLIGHTING ---
+    // prefix = normal part, highlight = the irregular change, end = usually "o"
+    const indGoClub = [
+        { inf: "Hacer", prefix: "ha", highlight: "g", end: "o", en: "to do/make" },
+        { inf: "Poner", prefix: "pon", highlight: "g", end: "o", en: "to put" },
+        { inf: "Salir", prefix: "sal", highlight: "g", end: "o", en: "to leave" },
+        { inf: "Tener", prefix: "ten", highlight: "g", end: "o", en: "to have (e>ie)" },
+        { inf: "Venir", prefix: "ven", highlight: "g", end: "o", en: "to come (e>ie)" },
+        { inf: "Decir", prefix: "di", highlight: "g", end: "o", en: "to say (e>i)" },
+        { inf: "Oír", prefix: "oi", highlight: "g", end: "o", en: "to hear" },
+        { inf: "Traer", prefix: "trai", highlight: "g", end: "o", en: "to bring" }
+    ];
+
+    const indZcoClub = [
+        { inf: "Conocer", prefix: "cono", highlight: "zc", end: "o", en: "to know (people/places)" },
+        { inf: "Conducir", prefix: "condu", highlight: "zc", end: "o", en: "to drive" },
+        { inf: "Traducir", prefix: "tradu", highlight: "zc", end: "o", en: "to translate" },
+        { inf: "Parecer", prefix: "pare", highlight: "zc", end: "o", en: "to seem" },
+        { inf: "Ofrecer", prefix: "ofre", highlight: "zc", end: "o", en: "to offer" }
+    ];
+
+    const indRebelClub = [
+        { inf: "Saber", prefix: "s", highlight: "é", end: "", en: "to know (facts/how to)" },
+        { inf: "Dar", prefix: "d", highlight: "oy", end: "", en: "to give" },
+        { inf: "Ver", prefix: "ve", highlight: "o", end: "", en: "to see" },
+        { inf: "Caber", prefix: "quep", highlight: "o", end: "", en: "to fit" }
+    ];
+
+    // VERB DATA (MACHINE TAB 2)
     const verbsMachine = [
         { inf: "HACER", yo: "hago", stem: "hag" },
         { inf: "DECIR", yo: "digo", stem: "dig" },
@@ -350,6 +476,7 @@
     const pronouns = ["yo", "tú", "él/ella/usted", "nosotros/as", "vosotros/as", "ellos/ellas/ustedes"];
     const endingsER_IR = ["a", "as", "a", "amos", "áis", "an"];
 
+    // SUBJ SPECIAL CLUBS (TAB 3)
     const zcVerbs = [
         { inf: "conocer", forms: ["conozca", "conozcas", "conozca", "conozcamos", "conozcáis", "conozcan"] },
         { inf: "agradecer", forms: ["agradezca", "agradezcas", "agradezca", "agradezcamos", "agradezcáis", "agradezcan"] },
@@ -364,18 +491,18 @@
         { inf: "HABER", note: "The present subjunctive form of hay (haber) is haya.", forms: ["haya", "hayas", "haya", "hayamos", "hayáis", "hayan"] }
     ];
 
-    // QUIZ DATA
+    // QUIZ DATA (TAB 4)
     const quizData = [
-        { q: "Espero que tú ___ (hacer) la tarea.", hint: "hacer ➡️ hago ➡️ hag-", ans: "hagas", opts: ["haces", "hagas", "haces", "haga"] },
-        { q: "Quiero que ella ___ (poner) la mesa.", hint: "poner ➡️ pongo ➡️ pong-", ans: "ponga", opts: ["pone", "ponga", "pongas", "pona"] },
-        { q: "Es importante que nosotros ___ (tener) paciencia.", hint: "tener ➡️ tengo ➡️ teng-", ans: "tengamos", opts: ["tenemos", "tengamos", "tienen", "tegamos"] },
-        { q: "Dudo que ellos ___ (venir) a la fiesta.", hint: "venir ➡️ vengo ➡️ veng-", ans: "vengan", opts: ["vienen", "vengan", "venan", "viengan"] },
-        { q: "Te pido que me ___ (decir) la verdad.", hint: "decir ➡️ digo ➡️ dig-", ans: "digas", opts: ["dices", "digas", "diga", "decas"] },
-        { q: "Necesito que tú ___ (conocer) a mi amigo.", hint: "conocer ➡️ -cer club (zc)", ans: "conozcas", opts: ["conoces", "conozcas", "conocas", "conozca"] },
-        { q: "Es bueno que nosotros ___ (agradecer) el regalo.", hint: "agradecer ➡️ -cer club (zc)", ans: "agradezcamos", opts: ["agradecemos", "agradezcamos", "agradecamos", "agradezan"] },
-        { q: "Espero que el viaje ___ (ser) divertido.", hint: "ser ➡️ Rebel (sea)", ans: "sea", opts: ["es", "sea", "séa", "seya"] },
-        { q: "Quiero que nosotros ___ (ir) al cine.", hint: "ir ➡️ Rebel (vaya)", ans: "vayamos", opts: ["vamos", "vayamos", "vayemos", "vayan"] },
-        { q: "Es bueno que ___ (haber) transparencia en las redes.", hint: "haber ➡️ Rebel (haya)", ans: "haya", opts: ["hay", "haya", "ha", "haga"] }
+        { q: "Espero que tú ___ (hacer) la tarea.", hint: "hacer ➡️ hago ➡️ hag-", ans: "hagas", opts: ["haces", "hagas", "haga"] },
+        { q: "Quiero que ella ___ (poner) la mesa.", hint: "poner ➡️ pongo ➡️ pong-", ans: "ponga", opts: ["pone", "ponga", "pona"] },
+        { q: "Es importante que nosotros ___ (tener) paciencia.", hint: "tener ➡️ tengo ➡️ teng-", ans: "tengamos", opts: ["tenemos", "tengamos", "tegamos"] },
+        { q: "Dudo que ellos ___ (venir) a la fiesta.", hint: "venir ➡️ vengo ➡️ veng-", ans: "vengan", opts: ["vienen", "vengan", "venan"] },
+        { q: "Te pido que me ___ (decir) la verdad.", hint: "decir ➡️ digo ➡️ dig-", ans: "digas", opts: ["dices", "digas", "decas"] },
+        { q: "Necesito que tú ___ (conocer) a mi amigo.", hint: "conocer ➡️ -cer club (zc)", ans: "conozcas", opts: ["conoces", "conozcas", "conozca"] },
+        { q: "Es bueno que nosotros ___ (agradecer) el regalo.", hint: "agradecer ➡️ -cer club (zc)", ans: "agradezcamos", opts: ["agradecemos", "agradezcamos", "agradezan"] },
+        { q: "Espero que el viaje ___ (ser) divertido.", hint: "ser ➡️ Rebel (sea)", ans: "sea", opts: ["es", "sea", "seya"] },
+        { q: "Quiero que nosotros ___ (ir) al cine.", hint: "ir ➡️ Rebel (vaya)", ans: "vayamos", opts: ["vamos", "vayamos", "vayan"] },
+        { q: "Es bueno que ___ (haber) transparencia en las redes.", hint: "haber ➡️ Rebel (haya)", ans: "haya", opts: ["hay", "haya", "haga"] }
     ];
 
     let currentLang = 'en';
@@ -383,6 +510,7 @@
     let currentQuizIndex = 0;
 
     window.onload = function() {
+        initIndicativeTab();
         initMachine();
         initSpecialClubs();
         loadQuiz();
@@ -398,6 +526,12 @@
             const el = document.querySelector(`[data-t="${key}"]`);
             if(el) el.innerHTML = txt[key];
         }
+        
+        // Update dynamic flip card hints
+        document.querySelectorAll('.fc-hint').forEach(el => {
+            el.innerText = i18n[currentLang].fcHint;
+        });
+        
         updateStepExamples();
     }
 
@@ -407,10 +541,13 @@
         document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(id).classList.add('active');
-        event.currentTarget.classList.add('active');
+        const tabNumber = id.replace('tab', '');
+        document.getElementById('tab-btn-' + tabNumber).classList.add('active');
     }
 
-    function speak(text) {
+    function speak(text, event) {
+        if(event) event.stopPropagation(); // Prevent flip card from flipping when clicking audio
+        
         if('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(text);
@@ -422,13 +559,61 @@
         }
     }
 
+    // --- TAB 0: ENHANCED INDICATIVE LOGIC (FLIP CARDS) ---
+    function initIndicativeTab() {
+        populateFlipGrid('go-club-grid', indGoClub);
+        populateFlipGrid('zco-club-grid', indZcoClub);
+        populateFlipGrid('rebel-club-grid', indRebelClub);
+    }
+
+    function populateFlipGrid(containerId, verbArray) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        verbArray.forEach(v => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.onclick = function() { this.classList.toggle('flipped'); };
+            
+            const inner = document.createElement('div');
+            inner.className = 'flip-card-inner';
+            
+            // FRONT
+            const front = document.createElement('div');
+            front.className = 'flip-card-front';
+            front.innerHTML = `
+                <div class="fc-inf">${v.inf}</div>
+                <div class="fc-en">${v.en}</div>
+                <div class="fc-hint" data-t="fcHint">${i18n[currentLang].fcHint}</div>
+            `;
+            
+            // BACK
+            const back = document.createElement('div');
+            back.className = 'flip-card-back';
+            const fullYoForm = v.prefix + v.highlight + v.end;
+            
+            // Reconstruct the Yo form with HTML highlighting
+            const formattedYo = `yo ${v.prefix}<span class="highlight-change">${v.highlight}</span>${v.end}`;
+            
+            back.innerHTML = `
+                <div class="fc-yo">${formattedYo}</div>
+                <button class="audio-btn-fc" onclick="speak('${v.inf}, Yo ${fullYoForm}', event)">🔊</button>
+            `;
+            
+            inner.appendChild(front);
+            inner.appendChild(back);
+            card.appendChild(inner);
+            container.appendChild(card);
+        });
+    }
+
+    // --- TAB 1: 3 STEPS LOGIC ---
     function updateStepExamples() {
         document.getElementById('ex-step1').innerHTML = `HACER ➡️ hago`;
         document.getElementById('ex-step2').innerHTML = `hag<span class="drop-o">o</span> ➡️ hag-`;
         document.getElementById('ex-step3').innerHTML = `hag + a ➡️ ¡haga!`;
     }
 
-    // --- MACHINE LOGIC ---
+    // --- TAB 2: MACHINE LOGIC ---
     function initMachine() {
         const container = document.getElementById('verb-list-container');
         container.innerHTML = '';
@@ -477,7 +662,7 @@
         speak(`${currentVerbObj.inf}. ${forms}`);
     }
 
-    // --- SPECIAL CLUBS LOGIC ---
+    // --- TAB 3: SPECIAL CLUBS LOGIC ---
     function initSpecialClubs() {
         // ZC Club
         const zcGrid = document.getElementById('zc-grid');
@@ -493,14 +678,14 @@
             formula.innerHTML = `${v.inf.replace('cer', '').replace('cir', '')}<span style="color:var(--secondary-color);">zc</span>a`;
             
             const btn = document.createElement('button');
-            btn.className = 'audio-btn';
+            btn.className = 'audio-btn-small';
+            btn.style.marginTop = "15px";
             btn.innerHTML = '🔊';
             btn.onclick = () => speak(`${v.inf}. ${v.forms.join(", ")}`);
 
             card.appendChild(title);
             card.appendChild(formula);
             
-            // Just show Yo form as example
             const ex = document.createElement('div');
             ex.style.fontWeight = "bold";
             ex.innerText = `yo ${v.forms[0]}, tú ${v.forms[1]}...`;
@@ -543,7 +728,8 @@
             });
 
             const btn = document.createElement('button');
-            btn.className = 'audio-btn';
+            btn.className = 'audio-btn-small';
+            btn.style.marginTop = "15px";
             btn.innerHTML = '🔊';
             btn.onclick = () => speak(`${v.inf}. ${v.forms.join(", ")}`);
 
@@ -554,7 +740,7 @@
         });
     }
 
-    // --- QUIZ LOGIC ---
+    // --- TAB 4: QUIZ LOGIC ---
     function loadQuiz() {
         if(currentQuizIndex >= quizData.length) currentQuizIndex = 0;
         const q = quizData[currentQuizIndex];
@@ -568,7 +754,6 @@
         const optsDiv = document.getElementById('q-options');
         optsDiv.innerHTML = "";
         
-        // Remove duplicates and shuffle
         let opts = [...new Set(q.opts)].sort(() => Math.random() - 0.5);
         
         opts.forEach(opt => {
@@ -589,14 +774,12 @@
             document.getElementById('q-feedback').innerText = "✅ ¡Excelente!";
             document.getElementById('q-feedback').style.color = "var(--green)";
             
-            // Speak full sentence
-            const fullSentence = quizData[currentQuizIndex].q.replace(/___\s*\(.*?\)/, correct);
-            speak(fullSentence);
+            const cleanText = quizData[currentQuizIndex].q.replace(/_+/g, ' ... ').replace(/\(.*?\)/g, correct);
+            speak(cleanText);
         } else {
             btn.classList.add('incorrect');
             document.getElementById('q-feedback').innerText = `❌ Incorrect. The correct form is "${correct}".`;
             document.getElementById('q-feedback').style.color = "var(--red)";
-            // Highlight correct one
             all.forEach(b => { if(b.innerText === correct) b.classList.add('correct'); });
         }
         document.getElementById('next-q-btn').style.display = 'block';
