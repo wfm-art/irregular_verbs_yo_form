@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular YO Forms in Subjunctive</title>
+    <style>
+        :root {
+            /* PALETA "TRANSFORMER" */
+            --primary-color: #7B1FA2; /* Púrpura: Transformación, Irregularidad */
+            --secondary-color: #FFA000; /* Ámbar: Destacar la 'O' y los cambios */
+            --accent-color: #00897B; /* Verde azulado: Para los irregulares puros */
+            
+            --dark-color: #212121;
+            --green: #2E7D32;
+            --red: #C62828;
+            --bg-color: #F5F7FA;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 12px 35px rgba(0,0,0,0.08);
+            --radius: 24px;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --primary-color: #BA68C8;
+            --secondary-color: #FFCA28;
+            --accent-color: #4DB6AC;
+            --shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        body { font-family: var(--font-main); background-color: var(--bg-color); color: var(--text-color); margin: 0; padding-bottom: 80px; }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 3.5rem 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            overflow: hidden;
+        }
+        header::before { content: "⚙️"; position: absolute; top: 15%; left: 8%; font-size: 5rem; opacity: 0.1; }
+        header::after { content: "✨"; position: absolute; bottom: 15%; right: 8%; font-size: 5rem; opacity: 0.1; }
+
+        h1 { margin: 0; font-size: 2.8rem; font-weight: 900; letter-spacing: -1px; text-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .subtitle { opacity: 0.95; margin-top: 10px; font-size: 1.3rem; font-weight: 400; letter-spacing: 0.5px; }
+        
+        .header-buttons { position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 10px; z-index: 10; }
+        .header-btn {
+            background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.4); color: white;
+            padding: 0.7rem 1.4rem; border-radius: 30px; cursor: pointer; backdrop-filter: blur(10px);
+            font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
+        }
+        .header-btn:hover { background: white; color: var(--primary-color); transform: translateY(-3px); }
+
+        /* TABS */
+        .container { max-width: 1100px; margin: -40px auto 0; padding: 0 20px; position: relative; z-index: 10; }
+        .tabs { 
+            display: flex; overflow-x: auto; background: var(--card-bg); 
+            border-radius: 35px; box-shadow: var(--shadow); margin-bottom: 35px; 
+            padding: 10px; gap: 10px; justify-content: space-between;
+        }
+        .tab-btn {
+            flex: 1; padding: 18px 10px; border: none; background: transparent; cursor: pointer;
+            font-weight: 800; color: var(--text-color); min-width: 130px;
+            border-radius: 25px; transition: all 0.3s; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;
+            text-align: center;
+        }
+        .tab-btn:hover { background: rgba(0,0,0,0.05); transform: translateY(-2px); }
+        .tab-btn.active { background: linear-gradient(135deg, var(--primary-color), var(--dark-color)); color: white; box-shadow: 0 8px 20px rgba(123, 31, 162, 0.3); }
+
+        /* CONTENT */
+        .tab-content { display: none; animation: fadeUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .tab-content.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { 
+            background: var(--card-bg); padding: 40px; border-radius: var(--radius); 
+            box-shadow: var(--shadow); margin-bottom: 35px; border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card h2 { margin-top: 0; color: var(--primary-color); border-bottom: 4px solid rgba(0,0,0,0.05); padding-bottom: 20px; font-size: 2.2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+
+        /* BUTTONS & BOXES */
+        .btn { padding: 16px 32px; border-radius: 18px; border: none; cursor: pointer; font-weight: 800; color: white; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.1rem; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: var(--primary-color); }
+        .btn-secondary { background: var(--secondary-color); color: var(--dark-color); }
+        .btn-accent { background: var(--accent-color); }
+        .btn-full { width: 100%; margin-top: 25px; }
+
+        .instruction-box { background: rgba(123, 31, 162, 0.08); color: var(--text-color); padding: 30px; border-radius: 20px; margin-bottom: 35px; border-left: 8px solid var(--primary-color); font-weight: 600; font-size: 1.2rem; line-height: 1.7; }
+        
+        /* 3 STEPS (TAB 1) */
+        .steps-container { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+        .step-row { display: flex; align-items: center; background: var(--bg-color); padding: 25px; border-radius: 20px; gap: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .step-num { font-size: 3rem; font-weight: 900; color: var(--secondary-color); text-shadow: 2px 2px 0 rgba(0,0,0,0.1); min-width: 60px; text-align: center; }
+        .step-text { font-size: 1.3rem; font-weight: 700; flex: 1; }
+        .step-ex { background: white; padding: 15px 25px; border-radius: 15px; font-family: monospace; font-size: 1.5rem; font-weight: bold; border: 2px dashed var(--primary-color); color: var(--primary-color); }
+
+        /* TRANSFORMER ENGINE (TAB 2) */
+        .engine-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; margin-top: 20px; }
+        .verb-list { display: flex; flex-direction: column; gap: 10px; }
+        .verb-btn { padding: 15px; border-radius: 15px; border: 2px solid #eee; background: var(--card-bg); font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: 0.3s; text-align: left; color: var(--text-color); }
+        .verb-btn:hover { border-color: var(--primary-color); transform: translateX(5px); }
+        .verb-btn.active { background: var(--primary-color); color: white; border-color: var(--primary-color); box-shadow: 0 5px 15px rgba(123, 31, 162, 0.3); }
+
+        .machine-display { background: var(--bg-color); border-radius: 25px; padding: 40px; text-align: center; border: 4px solid var(--primary-color); position: relative; overflow: hidden; }
+        .machine-display::before { content: "⚙️"; position: absolute; top: 10px; right: 10px; font-size: 2rem; opacity: 0.2; animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .m-stage { display: flex; justify-content: center; align-items: center; gap: 15px; font-size: 1.8rem; font-weight: 900; margin-bottom: 25px; flex-wrap: wrap; }
+        .m-box { background: white; padding: 15px 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .m-arrow { color: var(--secondary-color); font-size: 2rem; }
+        .drop-o { color: var(--red); text-decoration: line-through; }
+        .add-end { color: var(--green); }
+
+        .conjugation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+        .conj-item { background: white; padding: 15px; border-radius: 12px; font-size: 1.2rem; font-weight: bold; display: flex; justify-content: space-between; border-left: 5px solid var(--primary-color); }
+        .conj-pronoun { color: #888; font-weight: normal; font-size: 1rem; }
+
+        /* ZC CLUB & REBELS (TAB 3) */
+        .category-header { display: flex; align-items: center; gap: 15px; margin-top: 40px; margin-bottom: 20px; }
+        .category-header h3 { font-size: 1.8rem; margin: 0; color: var(--text-color); }
+        .badge-zc { background: var(--secondary-color); color: var(--dark-color); padding: 5px 15px; border-radius: 20px; font-weight: 900; font-size: 1.2rem; }
+        .badge-reb { background: var(--accent-color); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 900; font-size: 1.2rem; }
+
+        .verb-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .v-card { background: var(--bg-color); border-radius: 20px; padding: 25px; text-align: center; border: 2px solid #eee; position: relative; transition: 0.3s; }
+        .v-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-color: var(--primary-color); }
+        .v-card h4 { margin: 0 0 15px 0; font-size: 1.6rem; text-transform: uppercase; color: var(--primary-color); }
+        .v-card.rebel h4 { color: var(--accent-color); }
+        .v-card.rebel:hover { border-color: var(--accent-color); }
+        .v-formula { font-family: monospace; font-size: 1.2rem; font-weight: bold; color: #555; margin-bottom: 15px; background: white; padding: 8px; border-radius: 10px; }
+        
+        .audio-btn { background: #e0e0e0; border: none; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: 0.3s; margin: 15px auto 0; }
+        .audio-btn:hover { transform: scale(1.1); background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* PRACTICE (TAB 4) */
+        .quiz-container { margin-top: 25px; background: white; padding: 35px; border-radius: 25px; box-shadow: var(--shadow); border: 2px solid var(--bg-color); }
+        .option-btn { width: 100%; padding: 20px; margin-bottom: 15px; text-align: left; background: var(--bg-color); border: 3px solid transparent; border-radius: 18px; cursor: pointer; font-weight: 700; color: var(--text-color); transition: 0.2s; font-size: 1.2rem; }
+        .option-btn:hover { transform: translateX(8px); background: white; border-color: var(--primary-color); }
+        .option-btn.correct { background: #d4edda; border-color: var(--green); color: #155724; }
+        .option-btn.incorrect { background: #f8d7da; border-color: var(--red); color: #721c24; }
+
+        @media (max-width: 768px) {
+            .tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;}
+            .tab-btn { flex: 0 0 auto; padding: 12px; font-size: 0.9rem; }
+            .engine-grid { grid-template-columns: 1fr; }
+            .step-row { flex-direction: column; text-align: center; }
+            .conjugation-grid { grid-template-columns: 1fr; }
+            .m-stage { font-size: 1.4rem; flex-direction: column; }
+            .m-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-buttons">
+        <button class="header-btn" onclick="toggleLanguage()" id="langBtn">🌐 ES/EN</button>
+        <button class="header-btn" onclick="toggleTheme()">🌓 <span data-t="modeBtn">Mode</span></button>
+    </div>
+    <h1 data-t="title">The "YO" Transformer</h1>
+    <div class="subtitle" data-t="subtitle">Irregular YO Forms in the Present Subjunctive</div>
+</header>
+
+<div class="container">
+    
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab1')" data-t="tab1">The Rule</button>
+        <button class="tab-btn" onclick="switchTab('tab2')" data-t="tab2">The Machine</button>
+        <button class="tab-btn" onclick="switchTab('tab3')" data-t="tab3">Special Clubs</button>
+        <button class="tab-btn" onclick="switchTab('tab4')" data-t="tab4">Practice</button>
+    </nav>
+
+    <section id="tab1" class="tab-content active">
+        <div class="card">
+            <h2 data-t="conceptTitle">How do you conjugate them? 🛠️</h2>
+            <div class="instruction-box" data-t="conceptDesc">
+                Many verbs have an irregular "yo" form in the present indicative. The great news? The present subjunctive uses this exact same irregular stem for ALL its forms! Just follow the 3-step rule.
+            </div>
+
+            <div class="steps-container">
+                <div class="step-row">
+                    <div class="step-num">1</div>
+                    <div class="step-text" data-t="step1">Take the stem of the irregular "yo" form of the present indicative.</div>
+                    <div class="step-ex" id="ex-step1">HACER ➡️ hago</div>
+                </div>
+                <div class="step-row">
+                    <div class="step-num">2</div>
+                    <div class="step-text" data-t="step2">Drop the ending (-o).</div>
+                    <div class="step-ex" style="color:var(--secondary-color); border-color:var(--secondary-color);" id="ex-step2">hag<span class="drop-o">o</span> ➡️ hag-</div>
+                </div>
+                <div class="step-row">
+                    <div class="step-num">3</div>
+                    <div class="step-text" data-t="step3">Add the present subjunctive endings to the stem (-a, -as, -a, -amos, -áis, -an for ER/IR verbs).</div>
+                    <div class="step-ex" style="color:var(--green); border-color:var(--green);" id="ex-step3">hag + a ➡️ ¡haga!</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary btn-full" onclick="switchTab('tab2')" style="margin-top: 40px;" data-t="btnTry">Try The Machine ➡️</button>
+        </div>
+    </section>
+
+    <section id="tab2" class="tab-content">
+        <div class="card">
+            <h2 data-t="machineTitle">The "YO" Transformer Machine ⚙️</h2>
+            <p style="text-align:center; color:#666; font-size:1.1rem; margin-bottom:30px;" data-t="machineSub">Select a verb to see the transformation in real-time.</p>
+            
+            <div class="engine-grid">
+                <div class="verb-list" id="verb-list-container">
+                    </div>
+
+                <div class="machine-display">
+                    <div class="m-stage">
+                        <div class="m-box" id="m-inf">Hacer</div>
+                        <div class="m-arrow">➡️</div>
+                        <div class="m-box" id="m-yo">Yo hag<span style="color:var(--red);">o</span></div>
+                        <div class="m-arrow">➡️</div>
+                        <div class="m-box" style="background:var(--primary-color); color:white;" id="m-stem">hag-</div>
+                    </div>
+                    
+                    <h3 style="margin-top:30px; border-bottom:2px solid #ddd; padding-bottom:10px; color:var(--text-color);" data-t="subjForms">Present Subjunctive Forms</h3>
+                    
+                    <div class="conjugation-grid" id="m-conj-grid">
+                        </div>
+                    
+                    <button class="audio-btn" style="margin-top:25px;" onclick="speakCurrentConjugation()">🔊</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab3" class="tab-content">
+        <div class="card">
+            <h2 data-t="specialTitle">Special Clubs & Rebels 🎸</h2>
+            <p style="font-size:1.1rem; color:#555;" data-t="specialSub">Not all verbs follow the simple "drop the o" rule. Let's look at the special cases.</p>
+            
+            <div class="category-header">
+                <span class="badge-zc">c ➡️ zc</span>
+                <h3 data-t="zcTitle">The "-ZCA" Club</h3>
+            </div>
+            <div class="instruction-box" style="padding:15px 25px; margin-bottom:20px; border-left-color:var(--secondary-color);" data-t="zcDesc">
+                Verbs ending in <b>-cer</b> and <b>-cir</b> preceded by a vowel change from <b>c</b> to <b>zc</b> in all present subjunctive forms.
+            </div>
+            
+            <div class="verb-cards-grid" id="zc-grid">
+                </div>
+
+            <div class="category-header" style="margin-top:50px;">
+                <span class="badge-reb">⚡</span>
+                <h3 data-t="rebTitle">Other Irregular Verbs (The Rebels)</h3>
+            </div>
+            <div class="instruction-box" style="padding:15px 25px; margin-bottom:20px; border-left-color:var(--accent-color);" data-t="rebDesc">
+                These verbs have completely irregular stems in the present subjunctive. They do not follow the "Yo" rule.
+            </div>
+
+            <div class="verb-cards-grid" id="reb-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="tab4" class="tab-content">
+        <div class="card">
+            <h2 data-t="quizTitle">Transformer Quiz 🧠</h2>
+            <div class="instruction-box" data-t="quizInst">Remember the stem! Apply the present subjunctive endings to complete the sentence.</div>
+            
+            <div class="quiz-container">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
+                    <span style="font-weight:900; font-size:1.2rem; color:var(--primary-color);"><span data-t="qLabel">Question</span> <span id="q-num">1</span>/10</span>
+                </div>
+                <h3 id="q-text" style="font-size:1.5rem; margin-bottom:10px; line-height: 1.4;">Loading...</h3>
+                <p id="q-hint" style="font-family:monospace; color:var(--secondary-color); font-weight:bold; font-size:1.2rem; margin-bottom:25px;"></p>
+                <div id="q-options"></div>
+                <p id="q-feedback" style="min-height:25px; font-weight:800; margin-top:20px; font-size:1.2rem;"></p>
+                <button class="btn btn-primary btn-full" onclick="nextQuestion()" data-t="btnNext" id="next-q-btn" style="display:none;">Next Question ➡️</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // DATA & I18N
+    const i18n = {
+        en: {
+            title: "The 'YO' Transformer", subtitle: "Irregular YO Forms in the Present Subjunctive", modeBtn: "Mode",
+            tab1: "The Rule", tab2: "The Machine", tab3: "Special Clubs", tab4: "Practice",
+            conceptTitle: "How do you conjugate them? 🛠️",
+            conceptDesc: "Many verbs have an irregular \"yo\" form in the present indicative. The great news? The present subjunctive uses this exact same irregular stem for ALL its forms! Just follow the 3-step rule.",
+            step1: "Take the stem of the irregular \"yo\" form of the present indicative.",
+            step2: "Drop the ending (-o).",
+            step3: "Add the present subjunctive endings to the stem.",
+            btnTry: "Try The Machine ➡️",
+            machineTitle: "The \"YO\" Transformer Machine ⚙️",
+            machineSub: "Select a verb to see the transformation in real-time.",
+            subjForms: "Present Subjunctive Forms",
+            specialTitle: "Special Clubs & Rebels 🎸",
+            specialSub: "Not all verbs follow the simple \"drop the o\" rule. Let's look at the special cases.",
+            zcTitle: "The \"-ZCA\" Club",
+            zcDesc: "Verbs ending in <b>-cer</b> and <b>-cir</b> preceded by a vowel change from <b>c</b> to <b>zc</b> in all present subjunctive forms.",
+            rebTitle: "Other Irregular Verbs (The Rebels)",
+            rebDesc: "These verbs have completely irregular stems in the present subjunctive. They do not follow the \"Yo\" rule.",
+            quizTitle: "Transformer Quiz 🧠",
+            quizInst: "Remember the stem! Apply the present subjunctive endings to complete the sentence.",
+            qLabel: "Question", btnNext: "Next Question ➡️"
+        },
+        es: {
+            title: "El Transformador del 'YO'", subtitle: "Formas irregulares de YO en el Presente de Subjuntivo", modeBtn: "Modo",
+            tab1: "La Regla", tab2: "La Máquina", tab3: "Clubes Especiales", tab4: "Práctica",
+            conceptTitle: "¿Cómo se conjugan? 🛠️",
+            conceptDesc: "Muchos verbos tienen una forma irregular de \"yo\" en el presente de indicativo. ¿La buena noticia? ¡El presente de subjuntivo usa esta misma raíz irregular para TODAS sus formas! Solo sigue la regla de 3 pasos.",
+            step1: "Toma la raíz de la forma irregular \"yo\" del presente de indicativo.",
+            step2: "Quita la terminación (-o).",
+            step3: "Añade las terminaciones del presente de subjuntivo a la raíz.",
+            btnTry: "Probar La Máquina ➡️",
+            machineTitle: "La Máquina Transformadora ⚙️",
+            machineSub: "Selecciona un verbo para ver la transformación en tiempo real.",
+            subjForms: "Formas del Presente de Subjuntivo",
+            specialTitle: "Clubes Especiales y Rebeldes 🎸",
+            specialSub: "No todos los verbos siguen la simple regla de \"quitar la o\". Veamos los casos especiales.",
+            zcTitle: "El Club \"-ZCA\"",
+            zcDesc: "Los verbos terminados en <b>-cer</b> y <b>-cir</b> precedidos por una vocal cambian de <b>c</b> a <b>zc</b> en todas las formas del presente de subjuntivo.",
+            rebTitle: "Otros Verbos Irregulares (Los Rebeldes)",
+            rebDesc: "Estos verbos tienen raíces completamente irregulares en el presente de subjuntivo. No siguen la regla del \"Yo\".",
+            quizTitle: "Quiz Transformador 🧠",
+            quizInst: "¡Recuerda la raíz! Aplica las terminaciones del presente de subjuntivo para completar la oración.",
+            qLabel: "Pregunta", btnNext: "Siguiente Pregunta ➡️"
+        }
+    };
+
+    // VERB DATA
+    const verbsMachine = [
+        { inf: "HACER", yo: "hago", stem: "hag" },
+        { inf: "DECIR", yo: "digo", stem: "dig" },
+        { inf: "PONER", yo: "pongo", stem: "pong" },
+        { inf: "TENER", yo: "tengo", stem: "teng" },
+        { inf: "VENIR", yo: "vengo", stem: "veng" }
+    ];
+
+    const pronouns = ["yo", "tú", "él/ella/usted", "nosotros/as", "vosotros/as", "ellos/ellas/ustedes"];
+    const endingsER_IR = ["a", "as", "a", "amos", "áis", "an"];
+
+    const zcVerbs = [
+        { inf: "conocer", forms: ["conozca", "conozcas", "conozca", "conozcamos", "conozcáis", "conozcan"] },
+        { inf: "agradecer", forms: ["agradezca", "agradezcas", "agradezca", "agradezcamos", "agradezcáis", "agradezcan"] },
+        { inf: "parecer", forms: ["parezca", "parezcas", "parezca", "parezcamos", "parezcáis", "parezcan"] },
+        { inf: "traducir", forms: ["traduzca", "traduzcas", "traduzca", "traduzcamos", "traduzcáis", "traduzcan"] }
+    ];
+
+    const rebelVerbs = [
+        { inf: "SER", forms: ["sea", "seas", "sea", "seamos", "seáis", "sean"] },
+        { inf: "IR", forms: ["vaya", "vayas", "vaya", "vayamos", "vayáis", "vayan"] },
+        { inf: "SABER", forms: ["sepa", "sepas", "sepa", "sepamos", "sepáis", "sepan"] },
+        { inf: "HABER", note: "The present subjunctive form of hay (haber) is haya.", forms: ["haya", "hayas", "haya", "hayamos", "hayáis", "hayan"] }
+    ];
+
+    // QUIZ DATA
+    const quizData = [
+        { q: "Espero que tú ___ (hacer) la tarea.", hint: "hacer ➡️ hago ➡️ hag-", ans: "hagas", opts: ["haces", "hagas", "haces", "haga"] },
+        { q: "Quiero que ella ___ (poner) la mesa.", hint: "poner ➡️ pongo ➡️ pong-", ans: "ponga", opts: ["pone", "ponga", "pongas", "pona"] },
+        { q: "Es importante que nosotros ___ (tener) paciencia.", hint: "tener ➡️ tengo ➡️ teng-", ans: "tengamos", opts: ["tenemos", "tengamos", "tienen", "tegamos"] },
+        { q: "Dudo que ellos ___ (venir) a la fiesta.", hint: "venir ➡️ vengo ➡️ veng-", ans: "vengan", opts: ["vienen", "vengan", "venan", "viengan"] },
+        { q: "Te pido que me ___ (decir) la verdad.", hint: "decir ➡️ digo ➡️ dig-", ans: "digas", opts: ["dices", "digas", "diga", "decas"] },
+        { q: "Necesito que tú ___ (conocer) a mi amigo.", hint: "conocer ➡️ -cer club (zc)", ans: "conozcas", opts: ["conoces", "conozcas", "conocas", "conozca"] },
+        { q: "Es bueno que nosotros ___ (agradecer) el regalo.", hint: "agradecer ➡️ -cer club (zc)", ans: "agradezcamos", opts: ["agradecemos", "agradezcamos", "agradecamos", "agradezan"] },
+        { q: "Espero que el viaje ___ (ser) divertido.", hint: "ser ➡️ Rebel (sea)", ans: "sea", opts: ["es", "sea", "séa", "seya"] },
+        { q: "Quiero que nosotros ___ (ir) al cine.", hint: "ir ➡️ Rebel (vaya)", ans: "vayamos", opts: ["vamos", "vayamos", "vayemos", "vayan"] },
+        { q: "Es bueno que ___ (haber) transparencia en las redes.", hint: "haber ➡️ Rebel (haya)", ans: "haya", opts: ["hay", "haya", "ha", "haga"] }
+    ];
+
+    let currentLang = 'en';
+    let currentVerbObj = verbsMachine[0];
+    let currentQuizIndex = 0;
+
+    window.onload = function() {
+        initMachine();
+        initSpecialClubs();
+        loadQuiz();
+        toggleLanguage(); // init language
+    };
+
+    // --- LOGIC ---
+    function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'es' : 'en';
+        document.getElementById('langBtn').innerText = currentLang === 'en' ? '🌐 EN/ES' : '🌐 ES/EN';
+        const txt = i18n[currentLang];
+        for (let key in txt) {
+            const el = document.querySelector(`[data-t="${key}"]`);
+            if(el) el.innerHTML = txt[key];
+        }
+        updateStepExamples();
+    }
+
+    function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+    
+    function switchTab(id) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function speak(text) {
+        if('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'es-ES';
+            const voices = window.speechSynthesis.getVoices();
+            const premium = voices.find(v => (v.name.includes("Google") || v.name.includes("Paulina") || v.name.includes("Monica")) && v.lang.includes("es"));
+            if(premium) u.voice = premium;
+            window.speechSynthesis.speak(u);
+        }
+    }
+
+    function updateStepExamples() {
+        document.getElementById('ex-step1').innerHTML = `HACER ➡️ hago`;
+        document.getElementById('ex-step2').innerHTML = `hag<span class="drop-o">o</span> ➡️ hag-`;
+        document.getElementById('ex-step3').innerHTML = `hag + a ➡️ ¡haga!`;
+    }
+
+    // --- MACHINE LOGIC ---
+    function initMachine() {
+        const container = document.getElementById('verb-list-container');
+        container.innerHTML = '';
+        verbsMachine.forEach((v, index) => {
+            const btn = document.createElement('button');
+            btn.className = `verb-btn ${index === 0 ? 'active' : ''}`;
+            btn.innerText = v.inf;
+            btn.onclick = (e) => loadMachineVerb(v, e.currentTarget);
+            container.appendChild(btn);
+        });
+        loadMachineVerb(verbsMachine[0], container.firstChild);
+    }
+
+    function loadMachineVerb(vObj, btnEl) {
+        currentVerbObj = vObj;
+        document.querySelectorAll('.verb-btn').forEach(b => b.classList.remove('active'));
+        if(btnEl) btnEl.classList.add('active');
+
+        // Update Stage
+        document.getElementById('m-inf').innerText = vObj.inf;
+        document.getElementById('m-yo').innerHTML = `Yo ${vObj.stem}<span style="color:var(--red);">o</span>`;
+        document.getElementById('m-stem').innerText = vObj.stem + "-";
+
+        // Update Grid
+        const grid = document.getElementById('m-conj-grid');
+        grid.innerHTML = '';
+        pronouns.forEach((p, i) => {
+            const item = document.createElement('div');
+            item.className = 'conj-item';
+            
+            const pronSpan = document.createElement('span');
+            pronSpan.className = 'conj-pronoun';
+            pronSpan.innerText = p;
+
+            const verbSpan = document.createElement('span');
+            verbSpan.innerHTML = `<span style="color:#888;">${vObj.stem}</span><span style="color:var(--primary-color);">${endingsER_IR[i]}</span>`;
+
+            item.appendChild(pronSpan);
+            item.appendChild(verbSpan);
+            grid.appendChild(item);
+        });
+    }
+
+    function speakCurrentConjugation() {
+        const forms = endingsER_IR.map(e => currentVerbObj.stem + e).join(", ");
+        speak(`${currentVerbObj.inf}. ${forms}`);
+    }
+
+    // --- SPECIAL CLUBS LOGIC ---
+    function initSpecialClubs() {
+        // ZC Club
+        const zcGrid = document.getElementById('zc-grid');
+        zcVerbs.forEach(v => {
+            const card = document.createElement('div');
+            card.className = 'v-card';
+            
+            const title = document.createElement('h4');
+            title.innerText = v.inf;
+            
+            const formula = document.createElement('div');
+            formula.className = 'v-formula';
+            formula.innerHTML = `${v.inf.replace('cer', '').replace('cir', '')}<span style="color:var(--secondary-color);">zc</span>a`;
+            
+            const btn = document.createElement('button');
+            btn.className = 'audio-btn';
+            btn.innerHTML = '🔊';
+            btn.onclick = () => speak(`${v.inf}. ${v.forms.join(", ")}`);
+
+            card.appendChild(title);
+            card.appendChild(formula);
+            
+            // Just show Yo form as example
+            const ex = document.createElement('div');
+            ex.style.fontWeight = "bold";
+            ex.innerText = `yo ${v.forms[0]}, tú ${v.forms[1]}...`;
+            card.appendChild(ex);
+            
+            card.appendChild(btn);
+            zcGrid.appendChild(card);
+        });
+
+        // Rebels
+        const rebGrid = document.getElementById('reb-grid');
+        rebelVerbs.forEach(v => {
+            const card = document.createElement('div');
+            card.className = 'v-card rebel';
+            
+            const title = document.createElement('h4');
+            title.innerText = v.inf;
+            
+            if(v.note) {
+                const note = document.createElement('div');
+                note.style.fontSize = "0.9rem";
+                note.style.color = "#666";
+                note.style.marginBottom = "10px";
+                note.innerText = v.note;
+                card.appendChild(note);
+            }
+
+            const grid = document.createElement('div');
+            grid.style.display = "grid";
+            grid.style.gridTemplateColumns = "1fr 1fr";
+            grid.style.gap = "5px";
+            grid.style.textAlign = "left";
+            grid.style.fontSize = "1.1rem";
+            grid.style.fontWeight = "bold";
+            
+            v.forms.forEach(f => {
+                const sp = document.createElement('div');
+                sp.innerText = f;
+                grid.appendChild(sp);
+            });
+
+            const btn = document.createElement('button');
+            btn.className = 'audio-btn';
+            btn.innerHTML = '🔊';
+            btn.onclick = () => speak(`${v.inf}. ${v.forms.join(", ")}`);
+
+            card.appendChild(title);
+            card.appendChild(grid);
+            card.appendChild(btn);
+            rebGrid.appendChild(card);
+        });
+    }
+
+    // --- QUIZ LOGIC ---
+    function loadQuiz() {
+        if(currentQuizIndex >= quizData.length) currentQuizIndex = 0;
+        const q = quizData[currentQuizIndex];
+        
+        document.getElementById('q-num').innerText = currentQuizIndex + 1;
+        document.getElementById('q-text').innerText = q.q;
+        document.getElementById('q-hint').innerText = q.hint;
+        document.getElementById('q-feedback').innerText = "";
+        document.getElementById('next-q-btn').style.display = 'none';
+        
+        const optsDiv = document.getElementById('q-options');
+        optsDiv.innerHTML = "";
+        
+        // Remove duplicates and shuffle
+        let opts = [...new Set(q.opts)].sort(() => Math.random() - 0.5);
+        
+        opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkQuiz(btn, opt, q.ans);
+            optsDiv.appendChild(btn);
+        });
+    }
+
+    function checkQuiz(btn, selected, correct) {
+        const all = document.querySelectorAll('.option-btn');
+        all.forEach(b => b.disabled = true);
+        
+        if(selected === correct) {
+            btn.classList.add('correct');
+            document.getElementById('q-feedback').innerText = "✅ ¡Excelente!";
+            document.getElementById('q-feedback').style.color = "var(--green)";
+            
+            // Speak full sentence
+            const fullSentence = quizData[currentQuizIndex].q.replace(/___\s*\(.*?\)/, correct);
+            speak(fullSentence);
+        } else {
+            btn.classList.add('incorrect');
+            document.getElementById('q-feedback').innerText = `❌ Incorrect. The correct form is "${correct}".`;
+            document.getElementById('q-feedback').style.color = "var(--red)";
+            // Highlight correct one
+            all.forEach(b => { if(b.innerText === correct) b.classList.add('correct'); });
+        }
+        document.getElementById('next-q-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuizIndex++;
+        loadQuiz();
+    }
+
+</script>
+</body>
+</html>
